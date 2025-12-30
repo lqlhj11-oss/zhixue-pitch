@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智学伴侣 - 商业计划书 (BP) 深度版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #fcfdfe;
+            color: #1e293b;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-right: 1px solid #f1f5f9;
+        }
+        .section-card {
+            background: #ffffff;
+            border: 1px solid #eef2f6;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+        .sidebar-link {
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-link:hover {
+            background: #f8fafc;
+            color: #2563eb;
+        }
+        .sidebar-link.active {
+            background: #eff6ff;
+            color: #2563eb;
+            border-left-color: #2563eb;
+        }
+        .gradient-heading {
+            background: linear-gradient(to right, #0f172a, #334155);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .highlight-box {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            border-left: 4px solid #3b82f6;
+        }
+        .roadmap-step {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid #e2e8f0;
+        }
+        .roadmap-step::before {
+            content: "";
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: #3b82f6;
+            border: 4px solid #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px #3b82f6;
+        }
+    </style>
+</head>
+<body class="flex flex-col xl:flex-row">
+
+    <!-- Mobile Header -->
+    <header class="xl:hidden fixed top-0 w-full z-[60] bg-white/95 backdrop-blur-md border-b border-slate-100 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-md">智</div>
+            <span class="text-lg font-black text-slate-900">智学伴侣 BP</span>
+        </div>
+        <button id="mobileMenuBtn" class="p-2 text-slate-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+    </header>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobileNav" class="fixed inset-0 z-[70] bg-white hidden flex-col p-8">
+        <div class="flex justify-between items-center mb-12">
+            <div class="text-xl font-black text-slate-900">目录</div>
+            <button id="closeMobileNav" class="text-slate-400">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <nav class="space-y-4 text-xl font-bold text-slate-600">
+            <a href="#core" class="mobile-nav-link block p-2">核心定位</a>
+            <a href="#painpoints" class="mobile-nav-link block p-2">痛点分析</a>
+            <a href="#product" class="mobile-nav-link block p-2">能力图谱</a>
+            <a href="#tech" class="mobile-nav-link block p-2">技术壁垒</a>
+            <a href="#market" class="mobile-nav-link block p-2">市场机会</a>
+            <a href="#business" class="mobile-nav-link block p-2">盈利模式</a>
+            <a href="#finance" class="mobile-nav-link block p-2">财务拆解</a>
+            <a href="#growth" class="mobile-nav-link block p-2">增长策略</a>
+            <a href="#risk" class="mobile-nav-link block p-2">风险与退出</a>
+            <hr class="border-slate-100">
+            <a href="pitch_presentation.html" class="block p-2 text-blue-600">返回演示首页</a>
+        </nav>
+    </div>
+
+    <!-- Sidebar Navigation (PC) -->
+    <aside class="fixed left-0 top-0 h-screen w-72 glass-nav hidden xl:flex flex-col p-8 z-50">
+        <div class="mb-12 flex items-center gap-3">
+            <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-blue-200">智</div>
+            <span class="text-xl font-extrabold tracking-tight text-slate-900">智学伴侣 BP</span>
+        </div>
+        
+        <nav class="flex-1 space-y-1 overflow-y-auto pr-2">
+            <a href="#core" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold text-slate-500">核心定位</a>
+            <a href="#painpoints" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold text-slate-500">痛点分析</a>
+            <a href="#product" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold text-slate-500">产品深度能力</a>
+            <a href="#tech" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold text-slate-500">技术壁垒</a>
+            <a href="#market" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold text-slate-500">市场与政策</a>
+            <a href="#business" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold text-slate-500">盈利模式</a>
+            <a href="#finance" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold text-slate-500">融资与路线图</a>
+            <a href="#risk" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold text-slate-500">风险与退出</a>
+        </nav>
+
+        <div class="mt-auto pt-6 border-t border-slate-100">
+            <a href="pitch_presentation.html" class="flex items-center gap-2 text-blue-600 font-bold text-sm hover:underline">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                返回演示首页
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 xl:ml-72 p-6 md:p-16 pt-24 xl:pt-16 max-w-6xl mx-auto">
+        
+        <!-- Header -->
+        <header class="mb-12 md:mb-20">
+            <div class="flex flex-wrap items-center gap-4 mb-6">
+                <span class="px-3 py-1 bg-blue-50 text-blue-600 text-[10px] md:text-xs font-bold rounded-full uppercase tracking-widest">Confidential BP V2.0</span>
+                <span class="text-slate-400 text-[10px] md:text-xs">深度更新日期：2025-12-29</span>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-black gradient-heading leading-tight mb-6 md:mb-8">
+                智学伴侣：AI 原生学习引擎<br class="hidden md:block">深度商业白皮书
+            </h1>
+            <p class="text-lg md:text-xl text-slate-500 max-w-3xl leading-relaxed">
+                在 AI 驱动的生产力革命中，教育是首个实现“专家级服务零边际成本化”的万亿级赛道。我们通过全栈自研的 AI 学习引擎，定义下一代学习基础设施。
+            </p>
+        </header>
+
+        <!-- 0. 核心定位 -->
+        <section id="core" class="mb-24 md:mb-32 scroll-mt-32">
+            <div class="section-card p-6 md:p-12 highlight-box shadow-xl border-blue-100">
+                <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-6 md:mb-8 flex items-center gap-3">
+                    <span class="w-8 h-8 md:w-10 md:h-10 bg-blue-600 text-white rounded-lg flex items-center justify-center text-sm font-bold shadow-md">0</span>
+                    核心定位：AI-Native 教育革命
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+                    <div>
+                        <p class="text-slate-600 text-base md:text-lg leading-relaxed mb-6 italic border-l-4 border-blue-200 pl-4 md:pl-6">
+                            "智学伴侣不是一个简单的题库 App，而是一个具备长期记忆、情绪感知和专家级诊断能力的数字孪生私教。"
+                        </p>
+                        <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                            我们的底层逻辑是 **AI 为核心的闭环架构**。传统教育是“人教人”，成本高且难以规模化；通用大模型是“模型教人”，缺乏深度专业性和教育逻辑。我们做的是**“垂直知识库 + 学习心理学算法 + AI 导师”**的深度集成。
+                        </p>
+                    </div>
+                    <div class="bg-blue-50/50 rounded-2xl p-6 md:p-8 space-y-4">
+                        <div class="flex gap-4">
+                            <span class="w-6 h-6 bg-blue-600 text-white rounded-full flex-shrink-0 flex items-center justify-center text-xs font-bold">1</span>
+                            <div><strong class="text-slate-900 text-sm md:text-base">个性化深度</strong><p class="text-slate-500 text-xs md:text-sm">基于 IRT 算法实现毫秒级的知识掌握度计算。</p></div>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="w-6 h-6 bg-blue-600 text-white rounded-full flex-shrink-0 flex items-center justify-center text-xs font-bold">2</span>
+                            <div><strong class="text-slate-900 text-sm md:text-base">全时段响应</strong><p class="text-slate-500 text-xs md:text-sm">7x24h 在线，成本仅为真人教师的 1/200。</p></div>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="w-6 h-6 bg-blue-600 text-white rounded-full flex-shrink-0 flex items-center justify-center text-xs font-bold">3</span>
+                            <div><strong class="text-slate-900 text-sm md:text-base">数据闭环</strong><p class="text-slate-500 text-xs md:text-sm">每一次答题和对话都在完善用户的“数字学习画像”。</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. 痛点分析 -->
+        <section id="painpoints" class="mb-32 scroll-mt-32">
+            <h2 class="text-3xl font-black text-slate-900 mb-12 tracking-tight">1. 市场痛点分析：为什么现有的方案都失败了？</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-8 border border-slate-100 rounded-3xl bg-white hover:border-red-100 transition-colors">
+                    <div class="w-12 h-12 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center mb-6 text-2xl">⏳</div>
+                    <h3 class="text-xl font-bold mb-4">碎片化与反馈缺失</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        传统录播课完播率不足 5%，用户在学习中遇到瓶颈无法即时获得反馈，导致学习路径在“遇到挫折”处中断。
+                    </p>
+                </div>
+                <div class="p-8 border border-slate-100 rounded-3xl bg-white hover:border-red-100 transition-colors">
+                    <div class="w-12 h-12 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center mb-6 text-2xl">💰</div>
+                    <h3 class="text-xl font-bold mb-4">优质资源极其昂贵</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        1对1 私教每小时 300-800 元，仅极少数精英家庭可负担。普通大众被迫接受“工业化模版”式教育。
+                    </p>
+                </div>
+                <div class="p-8 border border-slate-100 rounded-3xl bg-white hover:border-red-100 transition-colors">
+                    <div class="w-12 h-12 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center mb-6 text-2xl">🧩</div>
+                    <h3 class="text-xl font-bold mb-4">信息过载却无规划</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        题库多如牛毛，但用户不知道“今天该刷哪5道题”能最高效提分。盲目刷题导致 80% 的时间在浪费。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 产品深度能力 -->
+        <section id="product" class="mb-32 scroll-mt-32">
+            <h2 class="text-3xl font-black text-slate-900 mb-12 tracking-tight">2. 产品深度能力：不仅仅是对话</h2>
+            <div class="space-y-12">
+                <!-- Cap 1 -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+                    <div class="md:col-span-7">
+                        <h3 class="text-2xl font-black mb-6 flex items-center gap-3">
+                            <span class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 text-xl">🧠</span>
+                            IRT 驱动的“数字孪生”画像
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed mb-6">
+                            我们不只是记录对错。基于**项目反应理论 (Item Response Theory)**，系统实时估算用户的潜在能力值（Theta）与题目的难度、区分度。
+                        </p>
+                        <ul class="grid grid-cols-2 gap-4">
+                            <li class="flex items-center gap-2 text-sm text-slate-500 font-bold"><span class="w-1.5 h-1.5 bg-blue-600 rounded-full"></span> 知识点依赖图谱分析</li>
+                            <li class="flex items-center gap-2 text-sm text-slate-500 font-bold"><span class="w-1.5 h-1.5 bg-blue-600 rounded-full"></span> 遗忘曲线实时模拟</li>
+                            <li class="flex items-center gap-2 text-sm text-slate-500 font-bold"><span class="w-1.5 h-1.5 bg-blue-600 rounded-full"></span> 学习情绪压力感应</li>
+                            <li class="flex items-center gap-2 text-sm text-slate-500 font-bold"><span class="w-1.5 h-1.5 bg-blue-600 rounded-full"></span> 考前分数精准预测</li>
+                        </ul>
+                    </div>
+                    <div class="md:col-span-5 bg-slate-50 p-8 rounded-[2rem] border border-slate-100">
+                        <div class="text-xs font-bold text-slate-400 mb-4 uppercase">算法示例 / Algorithm logic</div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm font-mono text-xs text-slate-600 space-y-2">
+                            <div class="text-blue-600">// 动态能力评估</div>
+                            <div>P(correct) = c + (1-c) / (1 + exp(-a*(θ-b)))</div>
+                            <div>update_theta(user_id, response_vector)</div>
+                            <div>generate_next_question(difficulty=θ_current)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cap 2 -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+                    <div class="md:col-span-5 order-2 md:order-1 bg-blue-600 p-8 rounded-[2rem] text-white shadow-xl shadow-blue-100">
+                        <h4 class="font-bold mb-4">RAG 零幻觉引擎</h4>
+                        <p class="text-blue-100 text-sm leading-relaxed mb-6">
+                            通过千万级向量数据库 (ChromaDB) 存储公考、K12 等专业题库，AI 在回答前会先检索权威知识库，确保教育内容的百分百严谨。
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between text-xs border-b border-white/20 pb-2"><span>检索耗时</span><span>< 120ms</span></div>
+                            <div class="flex items-center justify-between text-xs border-b border-white/20 pb-2"><span>知识点颗粒度</span><span>3级层级索引</span></div>
+                            <div class="flex items-center justify-between text-xs"><span>回答准确率</span><span>99.2% (测试集)</span></div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-7 order-1 md:order-2">
+                        <h3 class="text-2xl font-black mb-6 flex items-center gap-3">
+                            <span class="w-10 h-10 bg-indigo-100 rounded-xl flex items-center justify-center text-indigo-600 text-xl">📚</span>
+                            私有 RAG 与专家知识图谱
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            通用大模型（如 ChatGPT）常在专业考试题目上出现逻辑谬误。智学伴侣通过**检索增强生成 (RAG)**，将 AI 的推理能力约束在经过专家校对的千万级私有题库内。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 技术壁垒 -->
+        <section id="tech" class="mb-32 scroll-mt-32">
+            <h2 class="text-3xl font-black text-slate-900 mb-12 tracking-tight">3. 技术壁垒：我们的“护城河”在哪里？</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="section-card p-10 bg-white">
+                    <h4 class="text-xl font-black mb-6 text-slate-900">1. 数据编排壁垒</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                        我们对非公开的细粒度题目数据进行了全方位的**标签化与向量重构**。这不仅仅是数字化，而是将其转化为“机器可理解”的神经元关联，这是任何套壳 App 无法通过 API 获取的。
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-slate-50 text-slate-500 rounded text-[10px] font-bold">Vector Embeddings</span>
+                        <span class="px-3 py-1 bg-slate-50 text-slate-500 rounded text-[10px] font-bold">BGE-Large-ZH</span>
+                        <span class="px-3 py-1 bg-slate-50 text-slate-500 rounded text-[10px] font-bold">FastAPI Microservices</span>
+                    </div>
+                </div>
+                <div class="section-card p-10 bg-white border-indigo-100">
+                    <h4 class="text-xl font-black mb-6 text-slate-900">2. 自研 Prompt 工程与 Agent 框架</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                        我们开发了专有的教育领域 Prompt 管理系统，支持复杂的思维链 (CoT) 引导。AI 不直接给答案，而是通过引导、反问、启发等“教育心理学”范式进行辅导。
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-500 rounded text-[10px] font-bold">CoT (Chain of Thought)</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-500 rounded text-[10px] font-bold">Role-Play Multi-Agent</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 市场与政策 -->
+        <section id="market" class="mb-32 scroll-mt-32">
+            <h2 class="text-3xl font-black text-slate-900 mb-12 tracking-tight">4. 市场机会与政策分析</h2>
+            <div class="section-card p-12 bg-slate-50/50">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                    <div class="lg:col-span-2">
+                        <h4 class="text-xl font-black text-slate-900 mb-6">双减后的“刚需转移”</h4>
+                        <p class="text-slate-600 leading-relaxed mb-8">
+                            “双减”政策出清了大量传统补课机构，但家庭的**升学焦虑并未消失**。AI 辅导作为一种合规、高效、普惠的“技术手段”，正迅速填补旧产能消失后的市场真空。
+                        </p>
+                        <div class="grid grid-cols-2 gap-8">
+                            <div>
+                                <div class="text-3xl font-black text-slate-900 mb-2">4500亿</div>
+                                <div class="text-xs font-bold text-slate-400 uppercase">K12 潜在规模</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-black text-slate-900 mb-2">3000亿</div>
+                                <div class="text-xs font-bold text-slate-400 uppercase">成人职教规模</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
+                            <h5 class="font-bold text-slate-900 mb-2 text-sm">竞争对手现状</h5>
+                            <p class="text-xs text-slate-500">老牌机构转型慢，受限于人力成本；AI 新贵多为工具属性，缺乏教育深度。</p>
+                        </div>
+                        <div class="p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
+                            <h5 class="font-bold text-slate-900 mb-2 text-sm">我们的切入点</h5>
+                            <p class="text-xs text-slate-500">公考/考研切入（刚需强、客单价高），K12 降维扩张（规模大、粘性强）。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 盈利模式 -->
+        <section id="business" class="mb-32 scroll-mt-32">
+            <h2 class="text-3xl font-black text-slate-900 mb-12 tracking-tight">5. 盈利模式：多元化收入架构</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="section-card p-8 text-center border-blue-50">
+                    <div class="text-blue-600 mb-6 text-4xl">💎</div>
+                    <h4 class="text-lg font-black mb-4">C端订阅 (Membership)</h4>
+                    <p class="text-slate-500 text-xs mb-6">¥99-149/月，¥999/年。<br>提供全能 AI 导师、自适应计划、全题库解析。</p>
+                    <div class="text-2xl font-black text-slate-900">预计贡献 70% 营收</div>
+                </div>
+                <div class="section-card p-8 text-center border-indigo-50">
+                    <div class="text-indigo-600 mb-6 text-4xl">⚡</div>
+                    <h4 class="text-lg font-black mb-4">增值精改 (Premium)</h4>
+                    <p class="text-slate-500 text-xs mb-6">申论、面试、英文作文。<br>按次收费 ¥9.9 - ¥29.9/次。</p>
+                    <div class="text-2xl font-black text-slate-900">高毛利爆发点</div>
+                </div>
+                <div class="section-card p-8 text-center border-emerald-50">
+                    <div class="text-emerald-600 mb-6 text-4xl">🏢</div>
+                    <h4 class="text-lg font-black mb-4">B端/G端 (SaaS)</h4>
+                    <p class="text-slate-500 text-xs mb-6">为培训机构提供 AI 助教组件。<br>年费 ¥5-10万 + 账号分成。</p>
+                    <div class="text-2xl font-black text-slate-900">稳健现金流</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 融资与路线图 -->
+        <section id="finance" class="mb-32 scroll-mt-32">
+            <h2 class="text-3xl font-black text-slate-900 mb-12 tracking-tight">6. 融资规划与 12 个月里程碑</h2>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+                <div class="md:col-span-4">
+                    <div class="p-8 bg-blue-600 rounded-[2.5rem] text-white shadow-xl">
+                        <div class="text-sm font-bold opacity-70 mb-2 uppercase">融资金额 / Goal</div>
+                        <div class="text-5xl font-black mb-8">500<span class="text-xl font-normal">万</span></div>
+                        <div class="space-y-4 text-sm">
+                            <div class="flex justify-between items-center border-b border-white/20 pb-2"><span>研发 (研发+算力)</span><span>45%</span></div>
+                            <div class="flex justify-between items-center border-b border-white/20 pb-2"><span>内容数字化</span><span>15%</span></div>
+                            <div class="flex justify-between items-center border-b border-white/20 pb-2"><span>获客流量实验</span><span>30%</span></div>
+                            <div class="flex justify-between items-center"><span>运营预备金</span><span>10%</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-8 space-y-8">
+                    <div class="roadmap-step">
+                        <div class="text-blue-600 font-bold text-xs mb-1">T+3 Months</div>
+                        <h4 class="text-slate-900 font-black mb-2">MVP 深度打磨</h4>
+                        <p class="text-slate-500 text-xs">完成公考场景全闭环，上线 AI 申论批改，获取首批 1000 名付费种子用户。</p>
+                    </div>
+                    <div class="roadmap-step">
+                        <div class="text-blue-600 font-bold text-xs mb-1">T+6 Months</div>
+                        <h4 class="text-slate-900 font-black mb-2">多场景横向扩张</h4>
+                        <p class="text-slate-500 text-xs">启动教资、医考知识库向量化，上线“AIGC内容工厂”，降低获客成本至行业 50%。</p>
+                    </div>
+                    <div class="roadmap-step">
+                        <div class="text-blue-600 font-bold text-xs mb-1">T+12 Months</div>
+                        <h4 class="text-slate-900 font-black mb-2">商业规模化验证</h4>
+                        <p class="text-slate-500 text-xs">MAU 突破 50 万，实现单点城市/渠道盈利模型验证，启动 Pre-A 轮融资。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. 风险与退出 -->
+        <section id="risk" class="mb-40 scroll-mt-32">
+            <h2 class="text-3xl font-black text-slate-900 mb-12 tracking-tight">7. 风险评估与退出路径</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="section-card p-10 bg-slate-50/30">
+                    <h4 class="text-xl font-black mb-6 text-slate-900">风险规避策略</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <span class="text-red-500 font-bold mt-1">!</span>
+                            <div><strong class="text-slate-900 text-sm">模型幻觉风险</strong><p class="text-slate-500 text-[11px]">通过 RAG 技术与专家人工抽检，将知识错误率控制在 0.5% 以内。</p></div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-red-500 font-bold mt-1">!</span>
+                            <div><strong class="text-slate-900 text-sm">政策风险</strong><p class="text-slate-500 text-[11px]">严格遵守非营利学科培训与 AI 内容监管规定，定位于“辅助学习工具”。</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-card p-10 bg-slate-900 text-white">
+                    <h4 class="text-xl font-black mb-6 text-blue-400">退出路径 (Exit Strategy)</h4>
+                    <div class="space-y-4 text-xs font-bold leading-relaxed">
+                        <div class="p-3 border border-white/10 rounded-lg hover:bg-white/5 transition-colors">🚀 巨头并购：好未来、字节跳动、百度等 AI 生态补完。</div>
+                        <div class="p-3 border border-white/10 rounded-lg hover:bg-white/5 transition-colors">📈 IPO：作为 AI 垂直落地应用的领军企业在港股或纳斯达克。</div>
+                        <div class="p-3 border border-white/10 rounded-lg hover:bg-white/5 transition-colors">💎 长期分红：凭借 AI 的低边际成本，实现极高毛利的现金奶牛业务。</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="pt-20 border-t border-slate-100 text-center">
+            <div class="text-slate-300 text-[10px] font-black uppercase tracking-[0.5em] mb-4">&copy; 2025 ZHIXUE COMPANION TECHNOLOGY.</div>
+            <div class="text-slate-400 text-[10px] max-w-md mx-auto leading-relaxed">
+                本文档仅供投资路演参考。包含核心商业机密，受法律保护。
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // Mobile Navigation Logic
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMobileNav = document.getElementById('closeMobileNav');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.remove('hidden');
+            mobileNav.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        });
+
+        const hideMobileNav = () => {
+            mobileNav.classList.add('hidden');
+            mobileNav.classList.remove('flex');
+            document.body.style.overflow = '';
+        };
+
+        closeMobileNav.addEventListener('click', hideMobileNav);
+        mobileNavLinks.forEach(link => link.addEventListener('click', hideMobileNav));
+
+        // Smooth scroll spy
+        window.addEventListener('scroll', () => {
+            let fromTop = window.scrollY + 100;
+            const sidebarLinks = document.querySelectorAll('.sidebar-link');
+            const sections = document.querySelectorAll('section');
+
+            sections.forEach(section => {
+                if (section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop) {
+                    sidebarLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href').substring(1) === section.getAttribute('id')) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智学伴侣 - AI原生教育革命 | 投资路演</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #ffffff;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        .hero-bg {
+            background: radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.1), transparent 60%),
+                        radial-gradient(circle at 0% 100%, rgba(99, 102, 241, 0.05), transparent 40%);
+        }
+        .content-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .content-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        .nav-blur {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.05em;
+        }
+        .section-tag {
+            background: #f0f9ff;
+            border: 1px solid #e0f2fe;
+            color: #0369a1;
+            padding: 6px 16px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .loop-step {
+            position: relative;
+            padding: 2rem;
+            border-radius: 1rem;
+            background: #f8fafc;
+            border: 1px solid #f1f5f9;
+        }
+        .advantage-box {
+            background: #ffffff;
+            border-left: 4px solid #3b82f6;
+            padding: 1.5rem;
+            border-radius: 0 1rem 1rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+    </style>
+</head>
+<body class="hero-bg">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 nav-blur px-4 md:px-8 py-4 flex justify-between items-center">
+        <div class="text-xl md:text-2xl font-extrabold tracking-tight flex items-center gap-2">
+            <div class="w-8 h-8 md:w-9 md:h-9 bg-blue-600 rounded-lg flex items-center justify-center text-white shadow-md text-sm md:text-base">智</div>
+            <span class="text-slate-900">智学伴侣</span>
+            <span class="text-[8px] md:text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100 ml-1">AI NATIVE</span>
+        </div>
+        <div class="hidden lg:flex gap-8 text-sm font-bold text-slate-600">
+            <a href="#product" class="hover:text-blue-600 transition-colors">核心能力</a>
+            <a href="#advantages" class="hover:text-blue-600 transition-colors">竞争优势</a>
+            <a href="#market" class="hover:text-blue-600 transition-colors">市场机会</a>
+            <a href="#finance" class="hover:text-blue-600 transition-colors">财务模型</a>
+        </div>
+        <div class="flex items-center gap-3">
+            <a href="full_bp.html" class="bg-slate-900 hover:bg-slate-800 text-white px-4 md:px-7 py-2 md:py-2.5 rounded-full text-xs md:text-sm font-bold transition-all active:scale-95 inline-block">完整 BP</a>
+            <!-- Mobile Menu Toggle -->
+            <button id="menuToggle" class="lg:hidden p-2 text-slate-600 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-[60] bg-white/95 backdrop-blur-lg hidden flex-col items-center justify-center gap-8 text-2xl font-black text-slate-900 transition-all">
+        <button id="menuClose" class="absolute top-6 right-8 text-slate-400">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <a href="#product" class="mobile-link">核心能力</a>
+        <a href="#advantages" class="mobile-link">竞争优势</a>
+        <a href="#market" class="mobile-link">市场机会</a>
+        <a href="#finance" class="mobile-link">财务模型</a>
+        <a href="full_bp.html" class="mt-4 bg-blue-600 text-white px-10 py-4 rounded-full text-lg">查看完整 BP</a>
+    </div>
+
+    <!-- Hero -->
+    <header class="pt-32 md:pt-48 pb-20 md:pb-32 px-6 md:px-8 max-w-7xl mx-auto text-center">
+        <div class="inline-block mb-6 md:mb-8"><span class="section-tag font-black">AI 原生教育新纪元</span></div>
+        <h1 class="text-4xl md:text-8xl font-black mb-6 md:mb-10 leading-[1.1] md:leading-[1.05] text-slate-900 tracking-tight">
+            重构 <span class="gradient-text">AI 时代的</span> <br class="hidden md:block">个性化学习引擎
+        </h1>
+        <p class="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto mb-12 md:mb-20 leading-relaxed font-medium">
+            告别传统教育的线性学习，拥抱千人千面的 AI 导师。<br class="hidden md:block">
+            以算法驱动诊断，以大模型驱动教学，打造零边际成本的专家级辅导。
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 pt-12 md:pt-16 border-t border-slate-100">
+            <div><div class="text-4xl md:text-5xl font-black text-slate-900 tracking-tight">7500亿+</div><div class="text-[10px] md:text-sm font-bold text-slate-400 uppercase mt-2 md:mt-3 tracking-tighter">TAM 总可用市场</div></div>
+            <div><div class="text-4xl md:text-5xl font-black text-blue-600 tracking-tight">24H</div><div class="text-[10px] md:text-sm font-bold text-slate-400 uppercase mt-2 md:mt-3 tracking-tighter">AI 导师即时响应</div></div>
+            <div><div class="text-4xl md:text-5xl font-black text-indigo-600 tracking-tight">&lt;30%</div><div class="text-[10px] md:text-sm font-bold text-slate-400 uppercase mt-2 md:mt-3 tracking-tighter">获客成本(CAC)降低</div></div>
+        </div>
+    </header>
+
+    <!-- Detailed Capabilities -->
+    <section id="product" class="py-32 px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-24">
+            <h2 class="text-5xl font-black mb-6 text-slate-900">核心产品能力</h2>
+            <p class="text-xl text-slate-500 font-medium">深度融合 AI 与教育科学，解决“学什么”与“怎么学”</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            <!-- Cap 1 -->
+            <div class="content-card p-6 md:p-10 flex flex-col md:flex-row gap-6 md:gap-8">
+                <div class="flex-shrink-0 w-14 h-14 md:w-16 md:h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600">
+                    <svg class="w-8 h-8 md:w-10 md:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                </div>
+                <div>
+                    <h3 class="text-xl md:text-2xl font-black mb-3 md:mb-4 text-slate-900">角色化 AI 导师系统</h3>
+                    <p class="text-sm md:text-base text-slate-500 font-medium leading-relaxed mb-4">
+                        不仅仅是聊天机器人。我们支持苏格拉底式、严厉考官等多种人设切换，具备**长期记忆**，能记住用户的备考目标、学习进度和性格偏好，提供真正的陪伴式辅导。
+                    </p>
+                    <ul class="text-[10px] md:text-sm font-bold text-blue-600 flex flex-wrap gap-3 md:gap-4">
+                        <li>● 多重角色切换</li>
+                        <li>● 状态感知与追踪</li>
+                        <li>● 情感引导反馈</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Cap 2 -->
+            <div class="content-card p-6 md:p-10 flex flex-col md:flex-row gap-6 md:gap-8">
+                <div class="flex-shrink-0 w-14 h-14 md:w-16 md:h-16 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600">
+                    <svg class="w-8 h-8 md:w-10 md:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                </div>
+                <div>
+                    <h3 class="text-xl md:text-2xl font-black mb-3 md:mb-4 text-slate-900">IRT 智能诊断引擎</h3>
+                    <p class="text-sm md:text-base text-slate-500 font-medium leading-relaxed mb-4">
+                        基于**项目反应理论(IRT)**，系统能从用户的答题记录中精准推算出真实的知识点掌握度。不仅能发现错题，还能识别错题背后的**模式**，预防后续学习风险。
+                    </p>
+                    <ul class="text-[10px] md:text-sm font-bold text-indigo-600 flex flex-wrap gap-3 md:gap-4">
+                        <li>● 能力水平估算</li>
+                        <li>● 错题模式识别</li>
+                        <li>● 知识图谱关联</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Cap 3 -->
+            <div class="content-card p-6 md:p-10 flex flex-col md:flex-row gap-6 md:gap-8">
+                <div class="flex-shrink-0 w-14 h-14 md:w-16 md:h-16 bg-purple-50 rounded-2xl flex items-center justify-center text-purple-600">
+                    <svg class="w-8 h-8 md:w-10 md:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                </div>
+                <div>
+                    <h3 class="text-xl md:text-2xl font-black mb-3 md:mb-4 text-slate-900">私有知识库 & RAG 系统</h3>
+                    <p class="text-sm md:text-base text-slate-500 font-medium leading-relaxed mb-4">
+                        通过对 K12、公考、教资等千万级题库的**向量化处理**，AI 导师能针对特定题目进行毫秒级精准解析。利用 RAG 技术消除了大模型的“幻觉”，确保教育内容的严谨性。
+                    </p>
+                    <ul class="text-[10px] md:text-sm font-bold text-purple-600 flex flex-wrap gap-3 md:gap-4">
+                        <li>● 零幻觉专业解析</li>
+                        <li>● 毫秒级知识召回</li>
+                        <li>● 全学科内容覆盖</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Cap 4 -->
+            <div class="content-card p-6 md:p-10 flex flex-col md:flex-row gap-6 md:gap-8">
+                <div class="flex-shrink-0 w-14 h-14 md:w-16 md:h-16 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600">
+                    <svg class="w-8 h-8 md:w-10 md:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <div>
+                    <h3 class="text-xl md:text-2xl font-black mb-3 md:mb-4 text-slate-900">自适应学习规划</h3>
+                    <p class="text-sm md:text-base text-slate-500 font-medium leading-relaxed mb-4">
+                        拒绝一成不变。系统根据用户的**今日可用时间**与**阶段性表现**，动态生成每日任务。将长期目标拆解为具体可执行的“今日任务”，确保持续处于“心流”学习状态。
+                    </p>
+                    <ul class="text-[10px] md:text-sm font-bold text-emerald-600 flex flex-wrap gap-3 md:gap-4">
+                        <li>● 预算驱动规划</li>
+                        <li>● 动态进度调整</li>
+                        <li>● 目标导向路径</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Learning Loop -->
+    <section class="py-24 bg-slate-50 border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-8 text-center">
+            <h2 class="text-4xl font-black mb-16 text-slate-900">闭环式 AI 教学工作流</h2>
+            <div class="flex flex-col md:flex-row gap-6">
+                <div class="loop-step flex-1">
+                    <div class="text-3xl mb-4">🔍</div>
+                    <h4 class="font-bold text-slate-900 mb-2">Diagnose 诊断</h4>
+                    <p class="text-slate-500 text-xs">通过测评识别薄弱环节</p>
+                </div>
+                <div class="flex items-center text-slate-300 hidden md:block">→</div>
+                <div class="loop-step flex-1">
+                    <div class="text-3xl mb-4">📅</div>
+                    <h4 class="font-bold text-slate-900 mb-2">Plan 规划</h4>
+                    <p class="text-slate-500 text-xs">AI 生成个性化任务清单</p>
+                </div>
+                <div class="flex items-center text-slate-300 hidden md:block">→</div>
+                <div class="loop-step flex-1">
+                    <div class="text-3xl mb-4">✍️</div>
+                    <h4 class="font-bold text-slate-900 mb-2">Practice 练习</h4>
+                    <p class="text-slate-500 text-xs">自适应难度匹配推荐</p>
+                </div>
+                <div class="flex items-center text-slate-300 hidden md:block">→</div>
+                <div class="loop-step flex-1">
+                    <div class="text-3xl mb-4">💬</div>
+                    <h4 class="font-bold text-slate-900 mb-2">Explain 讲解</h4>
+                    <p class="text-slate-500 text-xs">AI 导师多维解析答疑</p>
+                </div>
+                <div class="flex items-center text-slate-300 hidden md:block">→</div>
+                <div class="loop-step flex-1">
+                    <div class="text-3xl mb-4">📊</div>
+                    <h4 class="font-bold text-slate-900 mb-2">Reflect 复盘</h4>
+                    <p class="text-slate-500 text-xs">生成进度报告与建议</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competitive Advantages -->
+    <section id="advantages" class="py-32 px-8 max-w-7xl mx-auto">
+        <h2 class="text-5xl font-black mb-20 text-center text-slate-900">我们的核心竞争优势</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <div>
+                <h3 class="text-2xl font-black mb-10 flex items-center gap-4">
+                    <span class="p-3 bg-blue-100 rounded-lg">🛡️</span> 为什么传统巨头难以超越我们？
+                </h3>
+                <div class="space-y-6">
+                    <div class="advantage-box">
+                        <h4 class="font-bold text-slate-900 mb-2">AI-Native 架构 vs AI 套壳</h4>
+                        <p class="text-slate-500 text-sm">绝大多数平台只是接一个对话框。我们的系统是**深度解耦**的：业务逻辑、题库向量、用户画像是原生融合的，确保了决策的深度和内容的严谨。</p>
+                    </div>
+                    <div class="advantage-box border-indigo-500">
+                        <h4 class="font-bold text-slate-900 mb-2">私有数据护城河 (Private Data Moat)</h4>
+                        <p class="text-slate-500 text-sm">我们将千万级公考、K12、考研题库进行了深度标签化和向量索引。通用大模型无法接触到这些非公开、细粒度的专业数据，这是我们的天然壁垒。</p>
+                    </div>
+                    <div class="advantage-box border-emerald-500">
+                        <h4 class="font-bold text-slate-900 mb-2">极低边际成本带来的价格统治力</h4>
+                        <p class="text-slate-500 text-sm">传统教培需要海量老师。我们的“数字导师”多服务1万名用户，研发成本几乎不增加。这让我们能以 1/10 的价格提供 24h 的专家级陪读。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-900 rounded-[2.5rem] p-12 text-white shadow-2xl">
+                <h3 class="text-2xl font-extrabold mb-10">AI 原生 vs 传统教育平台</h3>
+                <div class="space-y-8">
+                    <div class="flex justify-between items-center border-b border-white/10 pb-6">
+                        <span class="text-slate-400 font-bold uppercase tracking-widest text-xs">维度</span>
+                        <span class="font-black text-blue-400">智学伴侣</span>
+                        <span class="text-slate-500">传统平台</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-white/10 pb-6">
+                        <span class="text-slate-300 font-bold">个性化深度</span>
+                        <span class="font-bold">千人千面 (AI驱动)</span>
+                        <span class="text-slate-500">一刀切 (录播课)</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-white/10 pb-6">
+                        <span class="text-slate-300 font-bold">响应速度</span>
+                        <span class="font-bold">毫秒级 (24/7)</span>
+                        <span class="text-slate-500">小时/天 (人工)</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-white/10 pb-6">
+                        <span class="text-slate-300 font-bold">边际成本</span>
+                        <span class="font-bold">极低 (算法驱动)</span>
+                        <span class="text-slate-500">极高 (依赖老师)</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-300 font-bold">数据应用</span>
+                        <span class="font-bold">行为闭环决策</span>
+                        <span class="text-slate-500">数据孤岛</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market -->
+    <section id="market" class="py-32 px-8 max-w-7xl mx-auto border-t border-slate-100">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div class="p-8">
+                <h2 class="text-4xl font-black mb-10 text-slate-900 leading-snug">万亿市场规模<br>AI 正在重塑护城河</h2>
+                <div class="space-y-12">
+                    <div class="flex gap-6">
+                        <div class="w-2 h-2 rounded-full bg-blue-600 mt-3"></div>
+                        <div>
+                            <h4 class="text-xl font-extrabold text-slate-900 mb-2">K12 与升学培训 (4500亿)</h4>
+                            <p class="text-slate-500 font-medium leading-relaxed text-sm">双减之后，合规且高效的 AI 个性化辅导成为家庭备考的唯一解，市场正处于旧产能出清后的空白期。</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <div class="w-2 h-2 rounded-full bg-indigo-600 mt-3"></div>
+                        <div>
+                            <h4 class="text-xl font-extrabold text-slate-900 mb-2">成人与职考 (3000亿)</h4>
+                            <p class="text-slate-500 font-medium leading-relaxed text-sm">公考、考研报名数连年创新高。传统平台录播课完播率极低，AI 陪伴将极大提升用户留存与过线率。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="content-card p-12 bg-slate-50/50">
+                <h3 class="text-center text-xs font-bold uppercase tracking-[0.2em] text-slate-400 mb-12">TAM / SAM / SOM 规模预测 (亿)</h3>
+                <div class="chart-container"><canvas id="marketChart"></canvas></div>
+                <div class="mt-12 grid grid-cols-3 gap-6 text-center border-t border-slate-200 pt-8">
+                    <div><div class="text-2xl font-black text-slate-900">7500</div><div class="text-[10px] font-bold text-slate-400 mt-1 uppercase">TAM</div></div>
+                    <div><div class="text-2xl font-black text-blue-600">2000</div><div class="text-[10px] font-bold text-slate-400 mt-1 uppercase">SAM</div></div>
+                    <div><div class="text-2xl font-black text-indigo-600">8+</div><div class="text-[10px] font-bold text-slate-400 mt-1 uppercase">SOM目标</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Finance -->
+    <section id="finance" class="py-32 px-8 max-w-7xl mx-auto border-t border-slate-100">
+        <h2 class="text-4xl font-black mb-24 text-center text-slate-900 tracking-tight">融资规划与营收预期</h2>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+            <div class="content-card p-12 col-span-12 md:col-span-5">
+                <h3 class="text-xl font-bold mb-12 flex items-center gap-3 text-slate-900"><span class="w-1.5 h-6 bg-blue-600 rounded-full"></span> 500万融资用途拆解</h3>
+                <div class="chart-container" style="height: 300px;"><canvas id="costChart"></canvas></div>
+            </div>
+            <div class="content-card p-12 col-span-12 md:col-span-7">
+                <h3 class="text-xl font-bold mb-12 flex items-center gap-3 text-slate-900"><span class="w-1.5 h-6 bg-indigo-600 rounded-full"></span> 营收增长预测 (36个月)</h3>
+                <div class="chart-container" style="height: 300px;"><canvas id="revenueChart"></canvas></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Growth -->
+    <section id="growth" class="py-32 px-8 bg-slate-50 border-y border-slate-100">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-4xl font-black mb-24 text-slate-900">AI 驱动的流量飞轮</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+                <div><div class="text-6xl mb-10">🏭</div><h3 class="text-2xl font-black mb-6 text-slate-900">AIGC 内容工厂</h3><p class="text-slate-500 font-medium px-4">AI 批量生成视频与笔记，将获客成本压缩至行业均值的 30%。</p></div>
+                <div class="border-x border-slate-200">
+                    <div class="text-6xl mb-10">🪄</div><h3 class="text-2xl font-black mb-6 text-slate-900">AI 极速诊断</h3><p class="text-slate-500 font-medium px-4">“3 分钟 AI 画像工具”低成本获取精准备考线索与用户画像数据。</p>
+                </div>
+                <div><div class="text-6xl mb-10">💬</div><h3 class="text-2xl font-black mb-6 text-slate-900">社群 AI 助教</h3><p class="text-slate-500 font-medium px-4">AI 助教全自动维护数千个垂直学习群，实时答疑，建立极深信任背书。</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="py-40 px-8 max-w-4xl mx-auto text-center">
+        <h2 class="text-5xl font-black mb-16 text-slate-900 tracking-tight">开启 AI 教育新纪元</h2>
+        <div class="content-card p-16 border-blue-200 bg-blue-50/30 shadow-2xl">
+            <div class="space-y-12 text-left max-w-2xl mx-auto text-slate-700">
+                <div class="flex gap-8 items-start"><div class="text-5xl">⚡</div><div><h4 class="text-xl font-bold text-slate-900 mb-2">技术临界点</h4><p class="text-slate-500">大模型推理能力已能支撑严肃教育，现在是入局的最佳窗口期。</p></div></div>
+                <div class="flex gap-8 items-start"><div class="text-5xl">🛡️</div><div><h4 class="text-xl font-bold text-slate-900 mb-2">数据壁垒</h4><p class="text-slate-500">千万级私有题库向量化与深度索引，构建了基座模型无法逾越的护城河。</p></div></div>
+            </div>
+            <div class="mt-20 flex flex-col md:flex-row justify-center gap-6">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-12 py-5 rounded-full font-black text-xl shadow-xl shadow-blue-200 transition-all active:scale-95">立即预约演示 (DEMO)</button>
+                <a href="full_bp.html" class="bg-slate-900 hover:bg-slate-800 text-white px-12 py-5 rounded-full font-black text-xl shadow-xl shadow-slate-200 transition-all active:scale-95 inline-block">阅读完整版 BP</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 border-t border-slate-100 text-center">
+        <div class="text-slate-400 text-[10px] font-black uppercase tracking-[0.5em]">&copy; 2025 ZHIXUE COMPANION TECHNOLOGY.</div>
+    </footer>
+
+    <script>
+        // Mobile Menu Logic
+        const menuToggle = document.getElementById('menuToggle');
+        const menuClose = document.getElementById('menuClose');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            mobileMenu.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        });
+
+        const closeMenu = () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenu.classList.remove('flex');
+            document.body.style.overflow = '';
+        };
+
+        menuClose.addEventListener('click', closeMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+        Chart.defaults.color = '#64748b';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.font.weight = '600';
+
+
+        new Chart(document.getElementById('marketChart').getContext('2d'), {
+            type: 'bar',
+            data: { labels: ['TAM (总市场)', 'SAM (AI场景)', 'SOM (目标营收)'], datasets: [{ data: [7500, 2000, 10], backgroundColor: ['#f1f5f9', '#4f46e5', '#0284c7'], borderRadius: 12, barThickness: 45 }] },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }, plugins: { legend: { display: false } } }
+        });
+
+        new Chart(document.getElementById('costChart').getContext('2d'), {
+            type: 'doughnut',
+            data: { labels: ['技术研发', '内容数字化', '获客运营', '行政/预备'], datasets: [{ data: [45, 15, 30, 10], backgroundColor: ['#0284c7', '#4f46e5', '#38bdf8', '#cbd5e1'], borderWidth: 8, borderColor: '#ffffff' }] },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '75%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, padding: 30 } } } }
+        });
+
+        const ctxRev = document.getElementById('revenueChart').getContext('2d');
+        const grad = ctxRev.createLinearGradient(0, 0, 0, 300);
+        grad.addColorStop(0, 'rgba(2, 132, 199, 0.2)'); grad.addColorStop(1, 'rgba(2, 132, 199, 0)');
+        new Chart(ctxRev, {
+            type: 'line',
+            data: { labels: ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8'], datasets: [{ data: [0.5, 1.8, 4.5, 12, 28, 55, 90, 150], borderColor: '#0284c7', borderWidth: 4, pointBackgroundColor: '#ffffff', pointBorderColor: '#0284c7', pointBorderWidth: 3, pointRadius: 6, fill: true, backgroundColor: grad, tension: 0.4 }] },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }, plugins: { legend: { display: false } } }
+        });
+    </script>
+</body>
+</html>
